@@ -5,26 +5,37 @@
   var TEXTO = 'Olá! Gostaria de agendar uma consulta. ';
   var CHAVE = 'waOrigem';
 
+  // utm_source (começo do valor) -> nome na etiqueta
+  var NOMES = { instagram: 'Instagram', ig: 'Instagram', facebook: 'Facebook', fb: 'Facebook',
+    whatsapp: 'WhatsApp', tiktok: 'TikTok', youtube: 'YouTube', linkedin: 'LinkedIn', bing: 'Bing',
+    email: 'E-mail', cartao: 'Cartão', qrcode: 'QR code', qr: 'QR code' };
+  // domínio de origem (referrer) -> nome
+  var SITES = [[/(^|\.)instagram\.com$/, 'Instagram'], [/(^|\.)facebook\.com$/, 'Facebook'],
+    [/(^|\.)(youtube\.com|youtu\.be)$/, 'YouTube'], [/(^|\.)tiktok\.com$/, 'TikTok'],
+    [/(^|\.)(linkedin\.com|lnkd\.in)$/, 'LinkedIn'], [/(^|\.)bing\.com$/, 'Bing']];
+
   function detectar() {
     var p = new URLSearchParams(location.search);
     var src = (p.get('utm_source') || '').toLowerCase();
     var med = (p.get('utm_medium') || '').toLowerCase();
     if (p.has('gclid') || p.has('gbraid') || p.has('wbraid') ||
         (src.indexOf('google') > -1 && /cpc|ppc|paid|ads/.test(med))) return 'Google Ads';
-    if (src.indexOf('google') > -1) return 'Google';
-    if (/^(ig|instagram)/.test(src)) return 'Instagram';
-    if (/^(fb|facebook)/.test(src)) return 'Facebook';
-    if (src) return src;
+    if (src.indexOf('google') > -1) return /maps|gbp|perfil/.test(src + ' ' + med) ? 'Google Maps' : 'Google';
+    if (src) {
+      // "instagram", "instagram_bio", "qr-recepcao"... (não confunde "ig" com "igreja")
+      for (var k in NOMES) if (src.indexOf(k) === 0 && !/[a-z]/.test(src.charAt(k.length))) return NOMES[k];
+      return src.replace(/[^a-z0-9 ._-]/g, '').slice(0, 30); // valor livre vindo do link: limpo e curto
+    }
     var ua = navigator.userAgent || '';
     if (/Instagram/.test(ua)) return 'Instagram';
     if (/FBAN|FBAV/.test(ua)) return 'Facebook';
+    if (/musical_ly|BytedanceWebview|TikTok/i.test(ua)) return 'TikTok';
+    if (/LinkedInApp/.test(ua)) return 'LinkedIn';
     var ref = '';
     try { ref = new URL(document.referrer).hostname.replace(/^www\./, ''); } catch (e) {}
     if (!ref || ref === location.hostname.replace(/^www\./, '')) return '';
-    if (/(^|\.)google\.[a-z.]+$/.test(ref)) return 'Google';
-    if (/(^|\.)instagram\.com$/.test(ref)) return 'Instagram';
-    if (/(^|\.)facebook\.com$/.test(ref)) return 'Facebook';
-    if (/(^|\.)bing\.com$/.test(ref)) return 'Bing';
+    if (/(^|\.)google\.[a-z.]+$/.test(ref)) return /^maps\./.test(ref) ? 'Google Maps' : 'Google';
+    for (var i = 0; i < SITES.length; i++) if (SITES[i][0].test(ref)) return SITES[i][1];
     return ref;
   }
 
