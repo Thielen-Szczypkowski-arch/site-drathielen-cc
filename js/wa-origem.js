@@ -1,5 +1,5 @@
-/* WhatsApp com etiqueta de origem: "Olá! Gostaria de agendar uma consulta. (site · Google)"
-   contexto = onde clicou (site ou blog); origem = de onde a pessoa chegou ao site. */
+/* WhatsApp com etiqueta de origem: "Olá! Gostaria de agendar uma consulta. (Google)"
+   A etiqueta é só a origem (de onde a pessoa chegou ao site); "(site)" quando não dá para saber. */
 (function () {
   var NUM = '5511943211890';
   var TEXTO = 'Olá! Gostaria de agendar uma consulta. ';
@@ -61,10 +61,7 @@
     else origem = sessionStorage.getItem(CHAVE) || '';
   } catch (e) {}
 
-  var path = location.pathname;
-  var contexto = path.indexOf('/blog/') === 0 ? 'blog' : 'site';
-
-  window.waTag = function () { return '(' + contexto + (origem ? ' · ' + origem : '') + ')'; };
+  window.waTag = function () { return '(' + (origem || 'site') + ')'; };
 
   function aplicar() {
     var url = 'https://wa.me/' + NUM + '?text=' + encodeURIComponent(TEXTO + window.waTag());
