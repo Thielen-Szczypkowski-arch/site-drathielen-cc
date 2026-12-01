@@ -11,6 +11,7 @@
     var med = (p.get('utm_medium') || '').toLowerCase();
     if (p.has('gclid') || p.has('gbraid') || p.has('wbraid') ||
         (src.indexOf('google') > -1 && /cpc|ppc|paid|ads/.test(med))) return 'Google Ads';
+    if (src.indexOf('google') > -1) return 'Google';
     if (/^(ig|instagram)/.test(src)) return 'Instagram';
     if (/^(fb|facebook)/.test(src)) return 'Facebook';
     if (src) return src;
