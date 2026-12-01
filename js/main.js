@@ -10,6 +10,9 @@
   if (dirty) { window.location.replace(window.location.pathname); }
 })();
 
+// Etiqueta de origem nos links de WhatsApp (lógica em wa-origem.js)
+document.head.appendChild(Object.assign(document.createElement('script'), { src: '/js/wa-origem.js' }));
+
 document.addEventListener('DOMContentLoaded', () => {
 
   // ── HEADER SCROLL ──
@@ -171,6 +174,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (mensagem) txt += `\n*Mensagem:* ${mensagem}`;
       if (email)    txt += `\n*E-mail:* ${email}`;
       if (telefone) txt += `\n*Telefone:* ${telefone}`;
+      if (window.waTag) txt += `\n${window.waTag()}`;
 
       if (typeof gtag !== 'undefined') {
         const userData = {};
@@ -179,7 +183,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (Object.keys(userData).length) gtag('set', 'user_data', userData);
         gtag('event', 'conversion', { send_to: 'AW-10784797832/0x6aCLjQsKwDEIjpy5Yo' });
       }
-      window.open(`https://web.whatsapp.com/send?phone=5511943211890&text=${encodeURIComponent(txt)}`, '_blank');
+      window.open(`https://wa.me/5511943211890?text=${encodeURIComponent(txt)}`, '_blank');
     });
   }
 

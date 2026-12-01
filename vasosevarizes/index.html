@@ -500,7 +500,7 @@
       var nome = document.getElementById('nome').value.trim();
       var telefone = document.getElementById('telefone').value.trim();
       var mensagem = document.getElementById('mensagem').value.trim();
-      var texto = 'Olá! Recebi um contato pelo site (Google Ads):%0A%0A'
+      var texto = encodeURIComponent('Olá! Gostaria de agendar uma consulta. ' + (window.waTag ? window.waTag() : '(varizes)')) + '%0A%0A'
         + '*Nome:* ' + encodeURIComponent(nome) + '%0A'
         + '*Telefone:* ' + encodeURIComponent(telefone) + '%0A'
         + (mensagem ? '*Interesse:* ' + encodeURIComponent(mensagem) : '');
@@ -511,5 +511,6 @@
     });
   }
 </script>
+<script src="/js/wa-origem.js" defer></script>
 </body>
 </html>
