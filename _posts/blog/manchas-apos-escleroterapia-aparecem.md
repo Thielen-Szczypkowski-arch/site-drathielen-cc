@@ -7,7 +7,7 @@ lead: "Manchas após escleroterapia podem ocorrer durante a recuperação. Enten
 description: "Manchas após escleroterapia: entenda por que podem surgir, quais fatores influenciam a pigmentação e quando procurar avaliação vascular."
 image: "assets/blog-manchas-apos-escleroterapia-aparecem.webp"
 image_alt: "Mulher tocando uma área de pigmentação na perna, em ilustração sobre manchas após escleroterapia."
-focus_keyword: ""
+focus_keyword: "manchas após escleroterapia"
 cta_title: "Quer avaliar seu caso?"
 cta_text: "Agende uma avaliação vascular e descubra o melhor tratamento para você."
 ---
@@ -230,9 +230,8 @@ Na flebologia estética, o planejamento considera tanto as características das 
 
 Cuidar da estética das pernas também significa respeitar o tempo e as características do organismo.
 
-Agende uma avaliação vascular para entender quais técnicas podem ser indicadas para o seu caso.
-
-**Dra. Thielen**
+Agende uma avaliação vascular para entender quais técnicas podem ser indicadas para o seu caso. **
+****Dra. Thielen**
 
 Cirurgiã Vascular | Flebologia Estética
 
