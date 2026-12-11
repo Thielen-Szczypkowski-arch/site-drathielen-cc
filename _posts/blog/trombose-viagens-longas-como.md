@@ -211,9 +211,8 @@ O planejamento depende da saúde, da mobilidade e do histórico de cada pessoa.
 
 A prevenção da trombose em viagens longas começa antes mesmo de sair de casa.
 
-Se você tem dúvidas sobre sua circulação antes das férias, agende uma avaliação vascular em Santo André.
-
-**Dra. Thielen**
+Se você tem dúvidas sobre sua circulação antes das férias, agende uma avaliação vascular em Santo André. **
+****Dra. Thielen**
 
 Cirurgiã Vascular | Flebologia Estética
 
